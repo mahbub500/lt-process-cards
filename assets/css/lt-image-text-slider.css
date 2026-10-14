@@ -395,6 +395,24 @@
 	text-align: left;
 }
 
+/*
+ * Themes often style `ul`/`li` with bullets (list-style or a ::before
+ * marker) at higher specificity - force them off so only the check icon
+ * shows.
+ */
+.lt-image-text-slider ul.lt-image-text-slider__detail-desc,
+.lt-image-text-slider ul.lt-image-text-slider__detail-desc > li {
+	list-style: none !important;
+	margin-left: 0;
+	padding-left: 0;
+}
+
+.lt-image-text-slider ul.lt-image-text-slider__detail-desc > li::before,
+.lt-image-text-slider ul.lt-image-text-slider__detail-desc > li::marker {
+	content: none !important;
+	display: none !important;
+}
+
 .lt-image-text-slider__detail-check {
 	flex-shrink: 0;
 	display: inline-flex;

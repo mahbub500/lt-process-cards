@@ -142,10 +142,23 @@ final class Image_Text_Slider extends Widget_Base {
 		$repeater->add_control(
 			'slide_image',
 			array(
-				'type'    => Controls_Manager::MEDIA,
-				'label'   => esc_html__( 'Image', 'lt-process-cards' ),
-				'default' => array(
+				'type'        => Controls_Manager::MEDIA,
+				'label'       => esc_html__( 'Slider Image', 'lt-process-cards' ),
+				'description' => esc_html__( 'Shown on the slider card. Also used in the Detail Panel when no Detail Panel Image is set.', 'lt-process-cards' ),
+				'default'     => array(
 					'url' => Utils::get_placeholder_image_src(),
+				),
+			)
+		);
+
+		$repeater->add_control(
+			'slide_detail_image',
+			array(
+				'type'        => Controls_Manager::MEDIA,
+				'label'       => esc_html__( 'Detail Panel Image', 'lt-process-cards' ),
+				'description' => esc_html__( 'Optional. Leave empty to reuse the Slider Image.', 'lt-process-cards' ),
+				'default'     => array(
+					'url' => '',
 				),
 			)
 		);
@@ -217,9 +230,20 @@ final class Image_Text_Slider extends Widget_Base {
 			'slide_title',
 			array(
 				'type'    => Controls_Manager::TEXTAREA,
-				'label'   => esc_html__( 'Title', 'lt-process-cards' ),
+				'label'   => esc_html__( 'Slider Title', 'lt-process-cards' ),
 				'rows'    => 2,
 				'default' => esc_html__( 'Slide title.', 'lt-process-cards' ),
+			)
+		);
+
+		$repeater->add_control(
+			'slide_detail_title',
+			array(
+				'type'        => Controls_Manager::TEXTAREA,
+				'label'       => esc_html__( 'Detail Panel Title', 'lt-process-cards' ),
+				'rows'        => 2,
+				'default'     => '',
+				'description' => esc_html__( 'Optional. Leave empty to reuse the Slider Title.', 'lt-process-cards' ),
 			)
 		);
 
@@ -1896,15 +1920,19 @@ final class Image_Text_Slider extends Widget_Base {
 	/**
 	 * Render just the Detail Panel's `<img>` for one slide — the caller
 	 * supplies the `.lt-image-text-slider__detail-media` wrapper and its overlay.
+	 * Uses the "Detail Panel Image" when set, otherwise the Slider Image;
+	 * either way the "Detail Panel Image Size" (`slide_image_size`) applies.
 	 *
 	 * @param array<string, mixed> $slide Repeater item settings.
 	 */
 	private function render_detail_media_inner( array $slide ): void {
-		if ( empty( $slide['slide_image']['url'] ) ) {
+		$image_key = ! empty( $slide['slide_detail_image']['url'] ) ? 'slide_detail_image' : 'slide_image';
+
+		if ( empty( $slide[ $image_key ]['url'] ) ) {
 			return;
 		}
 
-		echo Group_Control_Image_Size::get_attachment_image_html( $slide, 'slide_image' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor core helper builds and escapes its own <img> tag.
+		echo Group_Control_Image_Size::get_attachment_image_html( $slide, 'slide_image', $image_key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor core helper builds and escapes its own <img> tag.
 	}
 
 	/**
@@ -1918,7 +1946,8 @@ final class Image_Text_Slider extends Widget_Base {
 	 * @param array<string, mixed> $check_icon "Description List Icon" setting.
 	 */
 	private function render_detail_content_inner( array $slide, array $check_icon ): void {
-		$title       = (string) ( $slide['slide_title'] ?? '' );
+		$title       = trim( (string) ( $slide['slide_detail_title'] ?? '' ) );
+		$title       = '' !== $title ? $title : (string) ( $slide['slide_title'] ?? '' );
 		$description = (string) ( $slide['slide_description'] ?? '' );
 		$badge_text  = (string) ( $slide['slide_badge_text'] ?? '' );
 		$badge_icon  = is_array( $slide['slide_badge_icon'] ?? null ) ? $slide['slide_badge_icon'] : array();
