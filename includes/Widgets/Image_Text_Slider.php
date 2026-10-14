@@ -248,6 +248,17 @@ final class Image_Text_Slider extends Widget_Base {
 		);
 
 		$repeater->add_control(
+			'slide_detail_subtitle',
+			array(
+				'type'        => Controls_Manager::TEXTAREA,
+				'label'       => esc_html__( 'Detail Panel Second Title', 'lt-process-cards' ),
+				'rows'        => 2,
+				'default'     => '',
+				'description' => esc_html__( 'Optional. Shown under the Detail Panel Title only when set.', 'lt-process-cards' ),
+			)
+		);
+
+		$repeater->add_control(
 			'slide_description',
 			array(
 				'type'        => Controls_Manager::TEXTAREA,
@@ -1473,6 +1484,36 @@ final class Image_Text_Slider extends Widget_Base {
 		);
 
 		$this->add_control(
+			'heading_detail_subtitle',
+			array(
+				'label'     => esc_html__( 'Second Title', 'lt-process-cards' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			)
+		);
+
+		$this->add_control(
+			'detail_subtitle_color',
+			array(
+				'label'     => esc_html__( 'Text Color', 'lt-process-cards' ),
+				'type'      => Controls_Manager::COLOR,
+				'default'   => '#ffffff',
+				'selectors' => array(
+					'{{WRAPPER}} .lt-image-text-slider__detail-subtitle' => 'color: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'name'     => 'detail_subtitle_typography',
+				'label'    => esc_html__( 'Typography', 'lt-process-cards' ),
+				'selector' => '{{WRAPPER}} .lt-image-text-slider__detail-subtitle',
+			)
+		);
+
+		$this->add_control(
 			'heading_detail_desc',
 			array(
 				'label'     => esc_html__( 'Description', 'lt-process-cards' ),
@@ -1948,6 +1989,7 @@ final class Image_Text_Slider extends Widget_Base {
 	private function render_detail_content_inner( array $slide, array $check_icon ): void {
 		$title       = trim( (string) ( $slide['slide_detail_title'] ?? '' ) );
 		$title       = '' !== $title ? $title : (string) ( $slide['slide_title'] ?? '' );
+		$subtitle    = trim( (string) ( $slide['slide_detail_subtitle'] ?? '' ) );
 		$description = (string) ( $slide['slide_description'] ?? '' );
 		$badge_text  = (string) ( $slide['slide_badge_text'] ?? '' );
 		$badge_icon  = is_array( $slide['slide_badge_icon'] ?? null ) ? $slide['slide_badge_icon'] : array();
@@ -1983,6 +2025,10 @@ final class Image_Text_Slider extends Widget_Base {
 
 		<?php if ( '' !== $title ) : ?>
 			<span class="lt-image-text-slider__detail-title"><?php echo esc_html( $title ); ?></span>
+		<?php endif; ?>
+
+		<?php if ( '' !== $subtitle ) : ?>
+			<span class="lt-image-text-slider__detail-subtitle"><?php echo esc_html( $subtitle ); ?></span>
 		<?php endif; ?>
 
 		<?php if ( ! empty( $desc_lines ) ) : ?>

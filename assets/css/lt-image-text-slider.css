@@ -373,6 +373,13 @@
 	color: #ffffff;
 }
 
+.lt-image-text-slider__detail-subtitle {
+	font-size: 22px;
+	font-weight: 500;
+	line-height: 1.3;
+	color: #ffffff;
+}
+
 .lt-image-text-slider__detail-desc {
 	font-size: 15px;
 	line-height: 1.6;
@@ -470,5 +477,9 @@
 
 	.lt-image-text-slider__detail-title {
 		font-size: 30px;
+	}
+
+	.lt-image-text-slider__detail-subtitle {
+		font-size: 18px;
 	}
 }
