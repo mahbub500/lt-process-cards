@@ -313,7 +313,6 @@
 	flex-direction: column;
 	justify-content: center;
 	align-items: flex-start;
-	gap: 16px;
 	padding: 48px;
 	box-sizing: border-box;
 	transition: opacity 0.25s ease, transform 0.25s ease;
@@ -391,6 +390,17 @@
 	margin: 0;
 	padding: 0;
 	list-style: none;
+}
+
+/*
+ * Per-element spacing (each overridable via its own "Spacing Below" control).
+ * Skips the last element so no stray space is left under the content.
+ */
+.lt-image-text-slider__detail-badge:not(:last-child),
+.lt-image-text-slider__detail-title:not(:last-child),
+.lt-image-text-slider__detail-subtitle:not(:last-child),
+.lt-image-text-slider__detail-desc:not(:last-child) {
+	margin-bottom: 16px;
 }
 
 .lt-image-text-slider__detail-desc-item {

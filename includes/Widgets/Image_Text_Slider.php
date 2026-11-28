@@ -1411,29 +1411,6 @@ final class Image_Text_Slider extends Widget_Base {
 			)
 		);
 
-		$this->add_responsive_control(
-			'detail_content_gap',
-			array(
-				'label'       => esc_html__( 'Element Gap', 'lt-process-cards' ),
-				'description' => esc_html__( 'Base space between every element (badge, titles, description, button). Set to 0 to control each gap individually with the "Spacing Below" options.', 'lt-process-cards' ),
-				'type'        => Controls_Manager::SLIDER,
-				'size_units'  => array( 'px' ),
-				'range'       => array(
-					'px' => array(
-						'min' => 0,
-						'max' => 80,
-					),
-				),
-				'default'     => array(
-					'unit' => 'px',
-					'size' => 16,
-				),
-				'selectors'   => array(
-					'{{WRAPPER}} .lt-image-text-slider__detail-content' => 'gap: {{SIZE}}{{UNIT}};',
-				),
-			)
-		);
-
 		$this->add_control(
 			'heading_detail_badge',
 			array(
@@ -1473,6 +1450,28 @@ final class Image_Text_Slider extends Widget_Base {
 				'name'     => 'detail_badge_typography',
 				'label'    => esc_html__( 'Typography', 'lt-process-cards' ),
 				'selector' => '{{WRAPPER}} .lt-image-text-slider__detail-badge-text',
+			)
+		);
+
+		$this->add_responsive_control(
+			'detail_badge_spacing',
+			array(
+				'label'      => esc_html__( 'Spacing Below', 'lt-process-cards' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'range'      => array(
+					'px' => array(
+						'min' => 0,
+						'max' => 100,
+					),
+				),
+				'default'    => array(
+					'unit' => 'px',
+					'size' => 16,
+				),
+				'selectors'  => array(
+					'{{WRAPPER}} .lt-image-text-slider__detail-badge:not(:last-child)' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+				),
 			)
 		);
 
@@ -1518,8 +1517,12 @@ final class Image_Text_Slider extends Widget_Base {
 						'max' => 100,
 					),
 				),
+				'default'    => array(
+					'unit' => 'px',
+					'size' => 16,
+				),
 				'selectors'  => array(
-					'{{WRAPPER}} .lt-image-text-slider__detail-title' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .lt-image-text-slider__detail-title:not(:last-child)' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -1566,8 +1569,12 @@ final class Image_Text_Slider extends Widget_Base {
 						'max' => 100,
 					),
 				),
+				'default'    => array(
+					'unit' => 'px',
+					'size' => 16,
+				),
 				'selectors'  => array(
-					'{{WRAPPER}} .lt-image-text-slider__detail-subtitle' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .lt-image-text-slider__detail-subtitle:not(:last-child)' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -1662,8 +1669,12 @@ final class Image_Text_Slider extends Widget_Base {
 						'max' => 100,
 					),
 				),
+				'default'    => array(
+					'unit' => 'px',
+					'size' => 16,
+				),
 				'selectors'  => array(
-					'{{WRAPPER}} .lt-image-text-slider__detail-desc' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .lt-image-text-slider__detail-desc:not(:last-child)' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
