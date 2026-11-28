@@ -1412,6 +1412,119 @@ final class Image_Text_Slider extends Widget_Base {
 		);
 
 		$this->add_control(
+			'heading_detail_text_bg',
+			array(
+				'label'     => esc_html__( 'Text Background', 'lt-process-cards' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			)
+		);
+
+		$this->add_control(
+			'detail_text_bg_enable',
+			array(
+				'label'       => esc_html__( 'Background Behind Text', 'lt-process-cards' ),
+				'description' => esc_html__( 'Puts a tinted, blurred box behind the badge/title/description so the text stays readable over any image.', 'lt-process-cards' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'default'     => '',
+			)
+		);
+
+		$this->add_control(
+			'detail_text_bg_color',
+			array(
+				'label'     => esc_html__( 'Background Color', 'lt-process-cards' ),
+				'type'      => Controls_Manager::COLOR,
+				'default'   => 'rgba(0,0,0,0.35)',
+				'selectors' => array(
+					'{{WRAPPER}} .lt-image-text-slider__detail-content' => 'background-color: {{VALUE}};',
+				),
+				'condition' => array(
+					'detail_text_bg_enable' => 'yes',
+				),
+			)
+		);
+
+		$this->add_responsive_control(
+			'detail_text_bg_blur',
+			array(
+				'label'       => esc_html__( 'Background Blur', 'lt-process-cards' ),
+				'description' => esc_html__( 'Blurs the image behind the box (frosted glass). 0 = no blur, color only.', 'lt-process-cards' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => array( 'px' ),
+				'range'       => array(
+					'px' => array(
+						'min' => 0,
+						'max' => 40,
+					),
+				),
+				'default'     => array(
+					'unit' => 'px',
+					'size' => 12,
+				),
+				'selectors'   => array(
+					'{{WRAPPER}} .lt-image-text-slider__detail-content' => '-webkit-backdrop-filter: blur({{SIZE}}{{UNIT}}); backdrop-filter: blur({{SIZE}}{{UNIT}});',
+				),
+				'condition'   => array(
+					'detail_text_bg_enable' => 'yes',
+				),
+			)
+		);
+
+		$this->add_responsive_control(
+			'detail_text_bg_radius',
+			array(
+				'label'      => esc_html__( 'Background Radius', 'lt-process-cards' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', '%' ),
+				'default'    => array(
+					'top'      => '16',
+					'right'    => '16',
+					'bottom'   => '16',
+					'left'     => '16',
+					'unit'     => 'px',
+					'isLinked' => true,
+				),
+				'selectors'  => array(
+					'{{WRAPPER}} .lt-image-text-slider__detail-content' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+				'condition'  => array(
+					'detail_text_bg_enable' => 'yes',
+				),
+			)
+		);
+
+		// Padding on the panel itself (not margin on the text box) so the
+		// "Text Position: Right" variant's `margin-left: auto` keeps working;
+		// the image layer is `position: absolute; inset: 0`, so it still
+		// fills the whole panel regardless of this padding.
+		$this->add_responsive_control(
+			'detail_text_bg_offset',
+			array(
+				'label'       => esc_html__( 'Distance From Panel Edge', 'lt-process-cards' ),
+				'description' => esc_html__( 'Space between the background box and the edge of the panel.', 'lt-process-cards' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => array( 'px' ),
+				'range'       => array(
+					'px' => array(
+						'min' => 0,
+						'max' => 100,
+					),
+				),
+				'default'     => array(
+					'unit' => 'px',
+					'size' => 24,
+				),
+				'selectors'   => array(
+					'{{WRAPPER}} .lt-image-text-slider__detail' => 'padding: {{SIZE}}{{UNIT}};',
+				),
+				'condition'   => array(
+					'detail_text_bg_enable' => 'yes',
+				),
+			)
+		);
+
+		$this->add_control(
 			'heading_detail_badge',
 			array(
 				'label'     => esc_html__( 'Badge', 'lt-process-cards' ),

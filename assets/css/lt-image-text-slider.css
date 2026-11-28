@@ -273,6 +273,8 @@
 	position: relative;
 	min-height: 460px;
 	margin-top: 24px;
+	/* Keeps Panel Height exact when "Distance From Panel Edge" adds padding. */
+	box-sizing: border-box;
 	overflow: hidden;
 	border-radius: 20px;
 	background-color: #1c1c1c;
